@@ -1,42 +1,46 @@
-const lancamentos = [
-  ,
-]
-function adicionar(){
+LANCAMENTOS = []
+const descricaoInput = document.querySelector(".descricao")
+
+function adicionar(event){
+  event.preventDefault()
   const valor = +document.querySelector(".valor").value
-  const descricao = document.querySelector(".descricao").value
-  let lancamento = {valor, descricao}
-  lancamentos.push(lancamento)
-  mostranatela()
-  console.log(lancamento)
+  const descricao = descricaoInput.value
+  const lancamento = {valor, descricao}
+  if (!valor) return alert("Não deixe o valor sem nada.");
+  if(!descricao) return alert("Não deixe sem nenhuma razão.");
+  LANCAMENTOS.push(lancamento)
+  render()
+  valor = 0
+  descricao.innerText = ""
+  console.log(valor)
 }
-function deleteitem(index){
-  lancamentos.filter((_,i) => i !== index)
+function deleteLancamento(index){
+  LANCAMENTOS.splice(index, 1)
+  render()
 }
-function mostranatela(){
+function render(){
   const tbody = document.querySelector("tbody")
-  tbody.innerText = ""
-
-  let saldo = 1000
-
-  lancamentos.map((l, i) => {
+  tbody.innerHTML = null
+let saldo = 0
+  LANCAMENTOS.map((lancamento, index) => {
     const tr = document.createElement("tr")
-
     const td1 = document.createElement("td")
-    td1.innerText = l.descricao
+    td1.innerText = lancamento.descricao
     const td2 = document.createElement("td")
-    td2.innerText = l.descricao
+    td2.innerText = lancamento.valor
+    saldo = lancamento.valor + saldo
     const th = document.createElement("th")
-    saldo += l.valor
-    th.innerText = saldo
     const deletebutton = document.createElement("button")
-    deletebutton.innerText = "Delete"
-
-
+    deletebutton.innerText = "delete"
+    deletebutton.onclick = () => deleteLancamento(index)
+    th.innerText = saldo
     tr.appendChild(td1)
     tr.appendChild(td2)
     tr.appendChild(th)
     tr.appendChild(deletebutton)
-    
     tbody.appendChild(tr)
   })
+  if (lancamento.valor >= 1) return lancamento.valor.style.color = "lime"
 }
+
+render()

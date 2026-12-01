@@ -7,18 +7,19 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div>
+    <form onsubmit="adicionar(event)">
         <input class="descricao" type="text" placeholder="descricao">
-        <input class="valor" type="number" placeholder="0,00">
-        <button onclick="adicionar()">Adicionar</button>
+        <input class="valor" type="number" placeholder="0">
+        <button type="submit">Adicionar</button>
+    </form>
     </hr>
 </div>
 <table>
         <thead>
             <tr>
-                <th>Descricao</th>
-                <th>Valor</th>
-                <th>Saldo atual</th>
+                <th class="titles">Descricao</th>
+                <th class="titles">Valor</th>
+                <th class="titles">Saldo atual</th>
             </tr>
         </thead>
         <tbody>
